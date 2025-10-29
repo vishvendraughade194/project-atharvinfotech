@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Admin - Service Requests</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <h1>Service Requests</h1>
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Date</th>
+          <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Name</th>
+          <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Email</th>
+          <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Type</th>
+          <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Status</th>
+          <th style="text-align:left; padding:8px; border-bottom:1px solid #eee;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% requests.forEach(r => { %>
+          <tr>
+            <td style="padding:8px; border-bottom:1px solid #f2f2f2;"><%= new Date(r.createdAt).toLocaleString() %></td>
+            <td style="padding:8px; border-bottom:1px solid #f2f2f2;"><%= r.name %></td>
+            <td style="padding:8px; border-bottom:1px solid #f2f2f2;"><%= r.email %></td>
+            <td style="padding:8px; border-bottom:1px solid #f2f2f2;"><%= r.productType %></td>
+            <td style="padding:8px; border-bottom:1px solid #f2f2f2;"><span class="badge"><%= r.status %></span></td>
+            <td style="padding:8px; border-bottom:1px solid #f2f2f2;">
+              <form method="post" action="/admin/requests/<%= r.id %>/status?key=<%= encodeURIComponent((query && query.key) || '') %>" style="display:inline-flex; gap:6px; align-items:center;">
+                <select name="status">
+                  <option value="new" <%= r.status==='new'?'selected':'' %>>new</option>
+                  <option value="in_progress" <%= r.status==='in_progress'?'selected':'' %>>in_progress</option>
+                  <option value="resolved" <%= r.status==='resolved'?'selected':'' %>>resolved</option>
+                  <option value="cancelled" <%= r.status==='cancelled'?'selected':'' %>>cancelled</option>
+                </select>
+                <button class="btn small" type="submit">Update</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Admin - Service Requests | Atharv Infotech</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container page">
+    <h1>Service Requests</h1>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% (requests || []).forEach(r => { %>
+          <tr>
+            <td><%= r.id %></td>
+            <td><%= r.name %></td>
+            <td><%= r.email %></td>
+            <td><%= r.phone || '-' %></td>
+            <td><%= r.productType %></td>
+            <td><%= r.status %></td>
+            <td>
+              <form method="post" action="/admin/requests/<%= r.id %>/status?key=<%= (typeof key !== 'undefined' ? key : '') %>" style="display:inline-flex; gap:6px; align-items:center;">
+                <select name="status">
+                  <option<%= r.status==='new'?' selected':'' %>>new</option>
+                  <option<%= r.status==='in_progress'?' selected':'' %>>in_progress</option>
+                  <option<%= r.status==='resolved'?' selected':'' %>>resolved</option>
+                  <option<%= r.status==='cancelled'?' selected':'' %>>cancelled</option>
+                </select>
+                <button class="btn small" type="submit">Update</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

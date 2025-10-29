@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Home | Atharv Infotech</title>
+  <meta name="description" content="Buy and service projectors, smart boards, and smart panels"/>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <section class="hero reveal">
+      <h1>Your partner for projectors, smart boards, and smart panels</h1>
+      <p>Sales, installation, and after-sales service across categories.</p>
+      <div class="cta">
+        <a class="btn" href="/products">Browse Products</a>
+        <a class="btn secondary" href="/services">Request Service</a>
+      </div>
+    </section>
+    <section class="reveal">
+      <h2>Categories</h2>
+      <div class="grid cards">
+        <% productCategories.forEach(c => { %>
+          <a class="card" href="/products/<%= c.slug %>">
+            <h3><%= c.name %></h3>
+            <p>Quality options, expert guidance, and installation support.</p>
+          </a>
+        <% }) %>
+      </div>
+    </section>
+    <section class="reveal">
+      <h2>What our clients say</h2>
+      <div class="grid cards">
+        <% (testimonials || []).forEach(t => { %>
+          <div class="card">
+            <p>“<%= t.quote %>”</p>
+            <p class="muted">— <strong><%= t.name %></strong>, <%= t.role %></p>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

@@ -1,0 +1,24 @@
+<header class="site-header">
+  <div class="container flex between center">
+    <a href="/" class="logo">Atharv Infotech</a>
+    <nav>
+      <a href="/products">Products</a>
+      <a href="/services">Services</a>
+      <a href="/contact">Contact</a>
+      <a href="/about">About</a>
+    </nav>
+  </div>
+  <div class="subnav">
+    <div class="container">
+      <% if (productCategories && productCategories.length) { %>
+        <div class="chips">
+          <a class="chip" href="/products">All</a>
+          <% productCategories.forEach(c => { %>
+            <a class="chip" href="/products/<%= c.slug %>"><%= c.name %></a>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</header>
+

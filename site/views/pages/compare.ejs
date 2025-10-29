@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Compare Products | Atharv Infotech</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container reveal">
+    <h1>Compare Products</h1>
+    <% if (message) { %>
+      <div class="alert"><%= message %></div>
+    <% } %>
+    <% if (selected && selected.length) { %>
+      <div class="grid" style="grid-template-columns: repeat(<%= selected.length %>, 1fr); gap: 16px;">
+        <% selected.forEach(p => { %>
+          <div class="card">
+            <% if (p.img) { %>
+              <img class="card-img" src="<%= p.img %>" alt="<%= p.name %>" />
+            <% } %>
+            <h3><%= p.name %></h3>
+            <p class="price">₹<%= p.price %></p>
+            <% if (p.description) { %>
+              <p class="muted"><%= p.description %></p>
+            <% } %>
+            <ul>
+              <% p.features.forEach(f => { %>
+                <li><%= f %></li>
+              <% }) %>
+            </ul>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

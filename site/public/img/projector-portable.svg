@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#f7fbff"/>
+  <rect x="120" y="140" width="300" height="90" rx="16" fill="#234"/>
+  <circle cx="380" cy="185" r="20" fill="#0a7cff"/>
+  <circle cx="380" cy="185" r="9" fill="#fff"/>
+  <text x="24" y="40" font-family="Segoe UI, Arial" font-size="28" fill="#0a7cff">Portable Projector</text>
+</svg>
+

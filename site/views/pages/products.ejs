@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Products | Atharv Infotech</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <% if (breadcrumbs && breadcrumbs.length) { %>
+      <nav class="breadcrumbs">
+        <% breadcrumbs.forEach((b, i) => { %>
+          <a href="<%= b.href %>"><%= b.label %></a><%= i < breadcrumbs.length - 1 ? ' / ' : '' %>
+        <% }) %>
+      </nav>
+    <% } %>
+    <h1>Products <%= activeCategory && activeCategory !== 'all' ? '(' + activeCategory + ')' : '' %></h1>
+    <form class="search" method="get" action="">
+      <input type="search" name="q" placeholder="Search products..." value="<%= q || '' %>"/>
+      <input type="number" name="min" placeholder="Min price" value="<%= typeof min !== 'undefined' && min !== null ? min : '' %>" />
+      <input type="number" name="max" placeholder="Max price" value="<%= typeof max !== 'undefined' && max !== null ? max : '' %>" />
+      <button class="btn small" type="submit">Filter</button>
+    </form>
+    <div class="grid cards reveal">
+      <% products.forEach(p => { %>
+        <div class="card">
+          <label style="display:flex; align-items:center; gap:8px; float:right;">
+            <input type="checkbox" class="compare-check" value="<%= p.id %>" /> Compare
+          </label>
+          <% if (p.img) { %>
+            <img class="card-img" src="<%= p.img %>" alt="<%= p.name %>" />
+          <% } %>
+          <h3><%= p.name %></h3>
+          <% if (p.description) { %>
+            <p class="muted"><%= p.description %></p>
+          <% } %>
+          <ul>
+            <% p.features.forEach(f => { %>
+              <li><%= f %></li>
+            <% }) %>
+          </ul>
+          <p class="price">₹<%= p.price %></p>
+          <a class="btn small" href="/services">Request Quote</a>
+        </div>
+      <% }) %>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px; align-items:center;">
+      <button class="btn small" type="button" onclick="goCompare()">Compare Selected</button>
+      <span class="muted" id="compare-count">0 selected</span>
+    </div>
+    <script>
+      const compareKey = 'compareIds';
+      function getSelected(){
+        const stored = localStorage.getItem(compareKey);
+        const ids = stored ? stored.split(',').filter(Boolean) : [];
+        return ids;
+      }
+      function setSelected(ids){
+        localStorage.setItem(compareKey, ids.join(','));
+        document.getElementById('compare-count').textContent = ids.length + ' selected';
+      }
+      function syncFromStorage(){
+        const ids = getSelected();
+        document.querySelectorAll('.compare-check').forEach(cb => {
+          cb.checked = ids.includes(cb.value);
+          cb.addEventListener('change', () => {
+            const current = new Set(getSelected());
+            if (cb.checked) current.add(cb.value); else current.delete(cb.value);
+            setSelected(Array.from(current).slice(0, 3)); // limit to 3
+          });
+        });
+        setSelected(ids);
+      }
+      function goCompare(){
+        const ids = getSelected();
+        if(!ids.length){ alert('Select at least one product.'); return; }
+        window.location.href = '/compare?ids=' + encodeURIComponent(ids.join(','));
+      }
+      document.addEventListener('DOMContentLoaded', syncFromStorage);
+    </script>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

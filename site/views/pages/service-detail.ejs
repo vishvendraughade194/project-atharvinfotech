@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title><%= service.name %> | Atharv Infotech</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container reveal">
+    <nav class="breadcrumbs"><a href="/">Home</a> / <a href="/services">Services</a> / <span><%= service.name %></span></nav>
+    <h1><span style="margin-right:8px;"><%= service.icon %></span><%= service.name %></h1>
+    <p class="muted"><%= service.short %></p>
+    <% if (service.features && service.features.length) { %>
+      <h3>What we include</h3>
+      <ul>
+        <% service.features.forEach(f => { %>
+          <li><%= f %></li>
+        <% }) %>
+      </ul>
+    <% } %>
+
+    <section style="margin-top:20px;">
+      <h3>Request this service</h3>
+      <form method="post" action="/service-request" class="form" onsubmit="return validateServiceForm(this)">
+        <input type="hidden" name="productType" value="service:<%= service.slug %>" />
+        <div class="grid two">
+          <label>Name*<input name="name" required minlength="2" /></label>
+          <label>Email*<input name="email" type="email" required /></label>
+        </div>
+        <div class="grid two">
+          <label>Phone<input name="phone" /></label>
+          <label>Service Type
+            <select name="serviceType">
+              <option>Installation</option>
+              <option>Maintenance</option>
+              <option>Repair</option>
+              <option>Other</option>
+            </select>
+          </label>
+        </div>
+        <label>Message<textarea name="message" rows="4" maxlength="1000"></textarea></label>
+        <button class="btn" type="submit">Submit Request</button>
+      </form>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

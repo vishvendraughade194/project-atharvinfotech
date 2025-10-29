@@ -1,0 +1,27 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="Sales and service for projectors, smart boards, and smart panels" />
+<title><%= typeof title !== 'undefined' ? title + ' | Atharv Infotech' : 'Atharv Infotech' %></title>
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg" />
+<script>
+  // Basic analytics placeholder (replace with GA/other)
+  window.addEventListener('DOMContentLoaded', function(){
+    console.log('Atharv Infotech site loaded');
+  });
+</script>
+<script defer src="/js/reveal.js"></script>
+<!-- GA4 ready: replace G-XXXXXXX -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);} gtag('js', new Date());
+  gtag('config', 'G-XXXXXXX');
+  // Example events
+  window.addEventListener('submit', function(e){
+    if (e.target && e.target.action && e.target.action.includes('/service-request')) {
+      gtag('event', 'service_request_submitted');
+    }
+  }, true);
+</script>
+

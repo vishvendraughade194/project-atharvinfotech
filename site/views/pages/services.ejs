@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Services | Atharv Infotech</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container reveal">
+    <h1>Service & Support</h1>
+    <p>Installation, maintenance, and repairs for projectors, smart boards, and smart panels.</p>
+    <p class="muted">We value your privacy. Your data is used only to respond to your request.</p>
+    <% if (Array.isArray(services)) { %>
+      <section class="grid cards" style="margin:16px 0;">
+        <% services.forEach(s => { %>
+          <a class="card" href="/services/<%= s.slug %>">
+            <h3><span style="margin-right:6px;"><%= s.icon %></span><%= s.name %></h3>
+            <p class="muted"><%= s.short %></p>
+            <% if (s.features && s.features.length) { %>
+              <ul>
+                <% s.features.slice(0,3).forEach(f => { %>
+                  <li><%= f %></li>
+                <% }) %>
+              </ul>
+            <% } %>
+          </a>
+        <% }) %>
+      </section>
+    <% } %>
+    <% if (typeof error !== 'undefined') { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+    <form method="post" action="/service-request" class="form reveal" onsubmit="return validateServiceForm(this)">
+      <div class="grid two">
+        <label>Name*<input name="name" required minlength="2" /></label>
+        <label>Email*<input name="email" type="email" required /></label>
+      </div>
+      <div class="grid two">
+        <label>Phone<input name="phone" /></label>
+        <label>Product/Service Type*
+          <select name="productType" required>
+            <option value="">Select</option>
+            <% productCategories.forEach(c => { %>
+              <option value="<%= c.slug %>"><%= c.name %></option>
+            <% }) %>
+            <% (services || []).forEach(s => { %>
+              <option value="service:<%= s.slug %>">Service: <%= s.name %></option>
+            <% }) %>
+          </select>
+        </label>
+      </div>
+      <label>Service Type
+        <select name="serviceType">
+          <option>Installation</option>
+          <option>Maintenance</option>
+          <option>Repair</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="4" maxlength="1000"></textarea></label>
+      <button class="btn" type="submit">Submit Request</button>
+    </form>
+    <script>
+      function validateServiceForm(form){
+        const email = form.email.value.trim();
+        const name = form.name.value.trim();
+        if(name.length < 2){ alert('Please enter your full name.'); return false; }
+        const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/; if(!re.test(email)){ alert('Please enter a valid email.'); return false; }
+        return true;
+      }
+    </script>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

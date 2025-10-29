@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title><%= title || 'Success' %> | Atharv Infotech</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <h1><%= title || 'Success' %></h1>
+    <p><%= detail || 'Your action was completed successfully.' %></p>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+

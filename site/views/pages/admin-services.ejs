@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <%- include('../partials/head') %>
+  <title>Admin - Services</title>
+</head>
+<body>
+  <%- include('../partials/header') %>
+  <main class="container">
+    <h1>Manage Services</h1>
+    <section class="grid two" style="align-items:start;">
+      <div>
+        <h3>Existing</h3>
+        <div class="grid cards">
+          <% services.forEach(s => { %>
+            <div class="card">
+              <h3><%= s.name %></h3>
+              <p class="muted"><%= s.short %></p>
+              <form method="post" action="/admin/services/delete/<%= s.slug %>?key=<%= encodeURIComponent((query && query.key) || '') %>" onsubmit="return confirm('Delete service?')">
+                <button class="btn small" type="submit">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+      <div>
+        <h3>Add / Update</h3>
+        <form method="post" action="/admin/services?key=<%= encodeURIComponent((query && query.key) || '') %>" class="form">
+          <label>Slug*<input name="slug" required placeholder="cctv-installation" /></label>
+          <label>Name*<input name="name" required /></label>
+          <label>Short description<textarea name="short" rows="3"></textarea></label>
+          <label>Icon (emoji or text)<input name="icon" /></label>
+          <label>Features (comma-separated)<input name="features" placeholder="Feature A, Feature B" /></label>
+          <button class="btn" type="submit">Save</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>
+
